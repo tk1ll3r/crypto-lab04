@@ -1,0 +1,54 @@
+== Part 1: group law on NIST P-256 ==
+ p               256 bits, 0xFFFFFFFF0000000100000000...
+ n (order)       256 bits, 0xFFFFFFFF00000000FFFFFFFF...
+ G.x             255 bits, 0x6B17D1F2E12C4247F8BCE6E5...
+ [PASS] G is on the curve (our check)
+ 2G.x            255 bits, 0x7CF27B188D034F7E8A523803...
+ [PASS] doubling: G + G == EC_POINT_dbl(G)
+ [PASS] addition: 2G + G == EC_POINT_add(2G, G)
+ [PASS] identity: G + O == G
+ [PASS] inverse:   G + (-G) == O
+ [PASS] (n-1) G == -G
+ [PASS] iG by repeated addition == EC_POINT_mul, i = 1..50
+ [PASS] associativity: (A + B) + G == A + (B + G)
+ [PASS] commutativity: A + B == B + A
+
+== Part 2: double-and-add vs EC_POINT_mul ==
+ P-256      p: 256 bits, a = p - 3
+ [PASS]   10 random k: double-and-add == EC_POINT_mul
+ [PASS]   n G == O
+ [PASS]   (n+1) G == G
+ P-384      p: 384 bits, a = p - 3
+ [PASS]   10 random k: double-and-add == EC_POINT_mul
+ [PASS]   n G == O
+ [PASS]   (n+1) G == G
+ secp256k1  p: 256 bits, a = 0
+ [PASS]   10 random k: double-and-add == EC_POINT_mul
+ [PASS]   n G == O
+ [PASS]   (n+1) G == G
+
+== Part 3: point validation and encoding (P-256) ==
+ uncompressed    04e8a6e484470bbeb8a127163ba3183ffe8fa1e9... (65 bytes)
+ compressed      03e8a6e484470bbeb8a127163ba3183ffe8fa1e9... (33 bytes)
+ [PASS] uncompressed starts with 04, compressed with 02/03
+ [PASS] compressed prefix = 02 + (y mod 2)
+ [PASS] compressed point decodes to the same point
+ [PASS] off-curve point is rejected by EC_POINT_oct2point
+ attacker x      2
+ [PASS] attacker's point is NOT on P-256
+ [PASS] ... but it is on the curve with b' = b + 1
+ [PASS] our P-256 ecMul silently computes k*A on the other curve
+ [PASS] EC_POINT_oct2point on P-256 rejects it
+ -> without the on-curve check, k * (attacker point) leaks k modulo small factors
+    of the other curve's order (invalid-curve attack)
+
+== Part 4: in-class exercises ==
+ lambda          0xA249BCB3191802D3CB56FC75A8731F848E7B2CAF080F3477A4E4D904A671AF9D
+ x(2G)           0x7CF27B188D034F7E8A52380304B51AC3C08969E277F21B35A60B48FC47669978
+ y(2G)           0x07775510DB8ED040293D9AC69F7430DBBA7DADE63CE982299E04B79D227873D1
+ [PASS] ex1: x(2G) by the formula == published value 7CF27B18...
+ [PASS] ex2: P-256 tangent numerator 3x^2 - 3 == 3(x - 1)(x + 1)
+ 256-bit k with 120 one-bits -> 374 inversions
+ [PASS] ex3: inversions == (bits - 1) doublings + (ones - 1) additions
+
+ALL CHECKS PASSED

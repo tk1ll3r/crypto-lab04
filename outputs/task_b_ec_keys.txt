@@ -1,0 +1,45 @@
+== Part 1: key generation ==
+ algorithm    type            bits SPKI size use
+ P-256        EC               256        91 ECDH, ECDSA
+ P-384        EC               384       120 ECDH, ECDSA
+ secp256k1    EC               256        88 ECDSA (Bitcoin)
+ X25519       X25519           253        44 key agreement only
+ Ed25519      ED25519          256        44 signatures only
+ Ed448        ED448            456        69 signatures only
+ RSA-3072     RSA             3072       422 same security as P-256
+
+== Part 2: inside a P-256 key ==
+ curve           prime256v1
+ d               255-bit secret scalar (not printed)
+ Q (encoded)     04be5da75d4e5cc491b7b91b2dcc12e8df84e802... (65 bytes)
+ [PASS] stored public key == d * G
+ [PASS] 1 <= d < n
+ Q (compressed)  03be5da75d4e5cc491b7b91b2dcc12e8df84e802... (33 bytes)
+ [PASS] compressed = (02|03) || x, parity bit = y mod 2
+ [PASS] EVP_PKEY_pairwise_check (Q == dG inside OpenSSL)
+
+== Part 3: keys from raw values ==
+ Ed25519 pub     d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a
+ [PASS] public key matches RFC 8032 test 1
+ [PASS] key rebuilt from (curve, Q) equals the original
+ [PASS] EVP_PKEY_public_check accepts it
+ [PASS] off-curve encoded point is rejected by EVP_PKEY_fromdata
+
+== Part 4: PEM and DER files ==
+ wrote ec_{private,public}.{pem,der}
+ [PASS] ec: all four files hold the same key
+ [PASS] ec: key ID identical for PEM and DER
+ key ID          a9ea4c7f2ff81a32e70f7b714977313a... (32 bytes)
+ wrote ed25519_{private,public}.{pem,der}
+ [PASS] ed25519: all four files hold the same key
+ [PASS] ed25519: key ID identical for PEM and DER
+ key ID          dd60c19bc0346cf654e20fceb30fc46c... (32 bytes)
+
+== Part 5: in-class exercises ==
+ ex1: SPKI RSA-3072 / P-256 = 422 / 91 = 4.64
+ [PASS] ex1: secp256k1 SPKI is 3 bytes shorter (OID 5 bytes vs 8)
+ ex3: explicit.pem -> group name "prime256v1", decoded-from-explicit = 1
+ [PASS] ex3: only the decoded-from-explicit flag reveals explicit parameters
+ [PASS] ex4: EVP_PKEY_derive_init refuses an Ed25519 key
+
+ALL CHECKS PASSED

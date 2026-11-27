@@ -1,0 +1,45 @@
+== Part 1: ECDSA P-256 / SHA-256 ==
+ r               254 bits, 0x27E2713AA32094D0AAF8A285...
+ s               256 bits, 0xEF712B4BD1EBE03B747BB7E0...
+ [PASS] our verify accepts our signature
+ DER             3045022027e2713aa32094d0... (71 bytes)
+ [PASS] OpenSSL verifies our signature (DER)
+ [PASS] OpenSSL's signature is well-formed DER
+ [PASS] our verify accepts OpenSSL's signature
+ [PASS] randomized: two OpenSSL signatures differ
+ [PASS] changed message is rejected
+ [PASS] r = 0 and s >= n are rejected before any curve math
+ [PASS] DER with a trailing byte is rejected (strict parsing)
+
+== Part 2: deterministic nonce (RFC 6979, A.2.5) ==
+ k               0xA6E3C57DD01ABE90086538398355DD4C3B17AA873382B0F24D6129493D8AAD60
+ [PASS] k matches RFC 6979 test vector
+ [PASS] (r, s) match RFC 6979 test vector
+ [PASS] same (d, M) gives the same k (deterministic)
+ [PASS] a different message gives a different k
+ (no RNG needed at signing time: the PS3 / Android failures cannot happen)
+
+== Part 3: attacks ==
+ [PASS] both signatures share r (the reuse is visible)
+ [PASS] attacker recovers k
+ [PASS] attacker recovers the private key d
+ [PASS] d_recovered * G == Q
+ [PASS] general formula (delta = 0) gives the same d
+ [PASS] (r, n - s) also verifies in OpenSSL
+ [PASS] ... and it is a different byte string
+ -> a second valid signature without the key: signatures are not unique IDs
+    (Bitcoin requires low-s: s <= n/2)
+
+== Part 4: in-class exercises ==
+ [PASS] ex1: correct s verifies, s' = k^-1 (e - r d) does not
+ ex2: r1 != r2 (reuse not visible), but d = (s1 e2 - s2 e1 - s1 s2) / (s2 r1 - s1 r2)
+ [PASS] ex2: counter nonce k2 = k1 + 1 also leaks d
+ [PASS] ex3: bits2int(SHA-512) on P-384 == H >> 128 (leftmost 384 bits)
+ [PASS] ex3: our verify (P-384, SHA-512) accepts OpenSSL's signature
+ [PASS] ex3: H mod n != bits2int(H) (reducing instead of truncating is wrong)
+ DER (P-384)     306402306b0e76ec78c96a6a... (102 bytes)
+ ex4: 100 signatures, 44 had high s and were flipped to n - s
+ [PASS] ex4: every normalised signature has s <= n/2
+ [PASS] ex4: every normalised signature still verifies
+
+ALL CHECKS PASSED

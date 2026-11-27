@@ -1,0 +1,59 @@
+== Part 1: ECDH (by hand vs EVP_PKEY_derive) ==
+ [PASS] P-256: by hand x(dA*QB) == x(dB*QA)
+ [PASS] P-256: EVP_PKEY_derive gives the same Z
+ Z               91fbe3054dd6973b... (32 bytes)
+ [PASS] P-384: by hand x(dA*QB) == x(dB*QA)
+ [PASS] P-384: EVP_PKEY_derive gives the same Z
+ Z               5c904e68e73717ee... (48 bytes)
+ [PASS] EVP_PKEY_derive refuses a P-256 / P-384 mix
+
+== Part 2: X25519 (RFC 7748) ==
+ [PASS] by hand: Alice's public key matches RFC 7748
+ [PASS] by hand: Bob's public key matches RFC 7748
+ shared K        4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742
+ [PASS] by hand: both sides get the RFC shared secret
+ [PASS] by hand: RFC 7748 5.2 test vector 1
+ [PASS] EVP_PKEY_derive gives the same secret
+ [PASS] random keys: myX25519 == EVP_PKEY_derive
+ [PASS] by hand: X25519(k, 0) = 00...00 (contributes nothing secret)
+ [PASS] OpenSSL refuses to derive from the low-order point
+
+== Part 3: ECIES (ephemeral ECDH + HKDF + AES-256-GCM) ==
+ P-256  package: 137 bytes (header 95 + ct 26 + tag 16)
+ [PASS] P-256 : round trip
+ [PASS] P-256 : two seals differ (fresh ephemeral key)
+   flip the mode byte   -> wrong mode / reserved bytes
+ [PASS] P-256 : flip the mode byte is rejected
+   flip a byte of E     -> invalid ephemeral public key
+ [PASS] P-256 : flip a byte of E is rejected
+   flip a ct byte       -> decryption failed
+ [PASS] P-256 : flip a ct byte is rejected
+   flip a tag byte      -> decryption failed
+ [PASS] P-256 : flip a tag byte is rejected
+   truncate 30 bytes    -> truncated
+ [PASS] P-256 : truncated package is rejected
+ [PASS] P-256 : wrong private key cannot open
+ X25519 package: 104 bytes (header 62 + ct 26 + tag 16)
+ [PASS] X25519: round trip
+ [PASS] X25519: two seals differ (fresh ephemeral key)
+   flip the mode byte   -> wrong mode / reserved bytes
+ [PASS] X25519: flip the mode byte is rejected
+   flip a byte of E     -> decryption failed
+ [PASS] X25519: flip a byte of E is rejected
+   flip a ct byte       -> decryption failed
+ [PASS] X25519: flip a ct byte is rejected
+   flip a tag byte      -> decryption failed
+ [PASS] X25519: flip a tag byte is rejected
+   truncate 30 bytes    -> truncated
+ [PASS] X25519: truncated package is rejected
+ [PASS] X25519: wrong private key cannot open
+
+== Part 4: in-class exercises ==
+ [PASS] ex1: clamped scalar is a multiple of 8 (bits 0..2 = 0)
+ [PASS] ex1: bit 254 set, bit 255 clear (fixed ladder length)
+ ex2: swap trace (bit 254 -> 0), first 64 steps:
+   1011111001110101110010110010011011101110000011011001100011010011
+   255 steps, 134 with swap = 1: an 'if (bit)' branch would leak this pattern
+ [PASS] ex2: ladder runs exactly 255 iterations for every key
+
+ALL CHECKS PASSED

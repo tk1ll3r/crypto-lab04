@@ -1,0 +1,42 @@
+ [PASS] L * B = identity (0, 1)
+
+== Part 1: Ed25519 by hand (RFC 8032) ==
+ [PASS] RFC 8032 test 1: A = sB matches
+ [PASS] RFC 8032 test 1: signature matches
+ [PASS] RFC 8032 test 1: our verify accepts it
+ [PASS] RFC 8032 test 2: A = sB matches
+ [PASS] RFC 8032 test 2: signature matches
+ [PASS] RFC 8032 test 2: our verify accepts it
+ [PASS] RFC 8032 test 3: A = sB matches
+ [PASS] RFC 8032 test 3: signature matches
+ [PASS] RFC 8032 test 3: our verify accepts it
+ sig(M)          7f0b47d6b690a79bf3a2f522f50679ea... (64 bytes)
+ [PASS] our signature == OpenSSL's (deterministic, byte for byte)
+ [PASS] OpenSSL verifies our signature
+ [PASS] our verify accepts OpenSSL's signature
+ [PASS] changed message is rejected
+ [PASS] modified R is rejected
+
+== Part 2: malleability ==
+ [PASS] our verify rejects (R, S + L)
+ [PASS] OpenSSL rejects (R, S + L)
+ -> unlike ECDSA's (r, n - s), Ed25519 signatures are unique when S < L is enforced
+
+== Part 3: all Lab 04 signature algorithms ==
+ algorithm            SPKI (B)  sig (B)     sign/s   verify/s
+ RSA-2048 PKCS1 v1.5       294      256       2345      65886
+ RSA-3072 PSS              422      384        751      32231
+ ECDSA P-256                91       71      53001      19339
+ ECDSA P-384               120      102       2107       2472
+ ECDSA secp256k1            88       72       4314       4623
+ Ed25519                    44       64      36344      13076
+ Ed448                      69      114       7956       7485
+ [PASS] every signature verified
+ (SPKI = DER public-key file size; speeds depend on the CPU)
+
+== Part 4: in-class exercises ==
+ ex4: one [s]B with affine edAdd: 740 field inversions (2 per addition)
+      extended (X:Y:Z:T) coordinates need 1 inversion in total (final encoding)
+ [PASS] ex4: affine [s]B needs hundreds of inversions
+
+ALL CHECKS PASSED

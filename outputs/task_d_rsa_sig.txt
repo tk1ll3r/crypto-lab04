@@ -1,0 +1,37 @@
+== Part 1: textbook RSA signatures, RSA-2048 (INSECURE) ==
+ [PASS] textbook signature verifies
+ [PASS] forgery 1: (s^e mod n, s) verifies without d
+ [PASS] forgery 1b: Sig(m1) * Sig(m2) is a valid Sig(m1 * m2)
+ [PASS] forgery 2: Alice never saw m*, yet (m*, s) verifies
+ -> fix: sign a padded encoding of H(M) (PKCS#1 v1.5 or PSS), never M itself
+
+== Part 2: RSASSA-PKCS1-v1_5 (SHA-256) ==
+ EM              0001ffffffffffffffffffffffffffffffffffffffffffff... (256 bytes)
+ [PASS] our signature == EVP_DigestSign (byte for byte)
+ [PASS] deterministic: signing twice gives the same signature
+ [PASS] OpenSSL verifies our signature
+ [PASS] our verification: s^e mod n == EMSA-PKCS1(M) (all k bytes)
+ [PASS] signature does not verify for a changed message
+
+== Part 3: RSASSA-PSS (SHA-256, sLen = 32) ==
+ EM              20fa1bcabb8f9dc23fb5f0a3759544dbd20e7d5d0c29be83... (256 bytes)
+ [PASS] OpenSSL verifies our PSS signature
+ [PASS] our EMSA-PSS-VERIFY accepts OpenSSL's signature
+ [PASS] randomized: two PSS signatures of M differ
+ [PASS] both verify
+ [PASS] a PSS signature is not a valid PKCS#1 v1.5 signature
+ [PASS] modified signature is rejected
+
+== Part 4: in-class exercises ==
+ ex2: EM (256 bytes) = 00 | 01 | FF x 202 | 00 | DigestInfo prefix (19) | H(M) (32)
+   prefix        3031300d060960864801650304020105000420
+   H(M)          9ec836508e63acc0fb1fa4ece2a3620b7ce782fca9f927e9709a58ac633394b7
+ [PASS] ex2: 2048-bit key -> 256 - 3 - 51 = 202 bytes of FF
+ [PASS] ex3: sloppy left-to-right parser accepts EM with a garbage tail
+ [PASS] ex3: full re-encode-and-compare (Part 2) rejects it
+ ex4: default-salt PSS: sLen = 32 -> reject, sLen = 222 (max) -> accept
+ [PASS] ex4: strict sLen = 32 verifier rejects OpenSSL's default (max-salt) PSS
+ [PASS] ex4: OpenSSL verify with sLen = 32 also rejects it
+ [PASS] ex4: OpenSSL with RSA_PSS_SALTLEN_AUTO accepts it (less strict)
+
+ALL CHECKS PASSED

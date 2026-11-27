@@ -1,0 +1,20 @@
+# binaries
+task_a
+task_a1
+task_b
+task_c
+task_d
+task_e
+task_f
+*.asan
+
+# key files written by task_b
+*.pem
+*.der
+
+# reports, course material, local tools
+reports/
+*.pdf
+*.png
+make_reports.js
+node_modules/

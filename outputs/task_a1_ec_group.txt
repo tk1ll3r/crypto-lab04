@@ -1,0 +1,180 @@
+OpenSSL version: OpenSSL 3.0.13 30 Jan 2024
+
+82 built-in curves
+   #   NID  short name         NIST     bits field   comment
+   1   704  secp112r1          -         112 prime   SECG/WTLS curve over a 112 bit prime field
+   2   705  secp112r2          -         112 prime   SECG curve over a 112 bit prime field
+   3   706  secp128r1          -         128 prime   SECG curve over a 128 bit prime field
+   4   707  secp128r2          -         128 prime   SECG curve over a 128 bit prime field
+   5   708  secp160k1          -         160 prime   SECG curve over a 160 bit prime field
+   6   709  secp160r1          -         160 prime   SECG curve over a 160 bit prime field
+   7   710  secp160r2          -         160 prime   SECG/WTLS curve over a 160 bit prime field
+   8   711  secp192k1          -         192 prime   SECG curve over a 192 bit prime field
+   9   712  secp224k1          -         224 prime   SECG curve over a 224 bit prime field
+  10   713  secp224r1          P-224     224 prime   NIST/SECG curve over a 224 bit prime field
+  11   714  secp256k1          -         256 prime   SECG curve over a 256 bit prime field
+  12   715  secp384r1          P-384     384 prime   NIST/SECG curve over a 384 bit prime field
+  13   716  secp521r1          P-521     521 prime   NIST/SECG curve over a 521 bit prime field
+  14   409  prime192v1         P-192     192 prime   NIST/X9.62/SECG curve over a 192 bit prime field
+  15   410  prime192v2         -         192 prime   X9.62 curve over a 192 bit prime field
+  16   411  prime192v3         -         192 prime   X9.62 curve over a 192 bit prime field
+  17   412  prime239v1         -         239 prime   X9.62 curve over a 239 bit prime field
+  18   413  prime239v2         -         239 prime   X9.62 curve over a 239 bit prime field
+  19   414  prime239v3         -         239 prime   X9.62 curve over a 239 bit prime field
+  20   415  prime256v1         P-256     256 prime   X9.62/SECG curve over a 256 bit prime field
+  21   717  sect113r1          -         113 binary  SECG curve over a 113 bit binary field
+  22   718  sect113r2          -         113 binary  SECG curve over a 113 bit binary field
+  23   719  sect131r1          -         131 binary  SECG/WTLS curve over a 131 bit binary field
+  24   720  sect131r2          -         131 binary  SECG curve over a 131 bit binary field
+  25   721  sect163k1          K-163     163 binary  NIST/SECG/WTLS curve over a 163 bit binary field
+  26   722  sect163r1          -         163 binary  SECG curve over a 163 bit binary field
+  27   723  sect163r2          B-163     163 binary  NIST/SECG curve over a 163 bit binary field
+  28   724  sect193r1          -         193 binary  SECG curve over a 193 bit binary field
+  29   725  sect193r2          -         193 binary  SECG curve over a 193 bit binary field
+  30   726  sect233k1          K-233     233 binary  NIST/SECG/WTLS curve over a 233 bit binary field
+  31   727  sect233r1          B-233     233 binary  NIST/SECG/WTLS curve over a 233 bit binary field
+  32   728  sect239k1          -         239 binary  SECG curve over a 239 bit binary field
+  33   729  sect283k1          K-283     283 binary  NIST/SECG curve over a 283 bit binary field
+  34   730  sect283r1          B-283     283 binary  NIST/SECG curve over a 283 bit binary field
+  35   731  sect409k1          K-409     409 binary  NIST/SECG curve over a 409 bit binary field
+  36   732  sect409r1          B-409     409 binary  NIST/SECG curve over a 409 bit binary field
+  37   733  sect571k1          K-571     571 binary  NIST/SECG curve over a 571 bit binary field
+  38   734  sect571r1          B-571     571 binary  NIST/SECG curve over a 571 bit binary field
+  39   684  c2pnb163v1         -         163 binary  X9.62 curve over a 163 bit binary field
+  40   685  c2pnb163v2         -         163 binary  X9.62 curve over a 163 bit binary field
+  41   686  c2pnb163v3         -         163 binary  X9.62 curve over a 163 bit binary field
+  42   687  c2pnb176v1         -         176 binary  X9.62 curve over a 176 bit binary field
+  43   688  c2tnb191v1         -         191 binary  X9.62 curve over a 191 bit binary field
+  44   689  c2tnb191v2         -         191 binary  X9.62 curve over a 191 bit binary field
+  45   690  c2tnb191v3         -         191 binary  X9.62 curve over a 191 bit binary field
+  46   693  c2pnb208w1         -         208 binary  X9.62 curve over a 208 bit binary field
+  47   694  c2tnb239v1         -         239 binary  X9.62 curve over a 239 bit binary field
+  48   695  c2tnb239v2         -         239 binary  X9.62 curve over a 239 bit binary field
+  49   696  c2tnb239v3         -         239 binary  X9.62 curve over a 239 bit binary field
+  50   699  c2pnb272w1         -         272 binary  X9.62 curve over a 272 bit binary field
+  51   700  c2pnb304w1         -         304 binary  X9.62 curve over a 304 bit binary field
+  52   701  c2tnb359v1         -         359 binary  X9.62 curve over a 359 bit binary field
+  53   702  c2pnb368w1         -         368 binary  X9.62 curve over a 368 bit binary field
+  54   703  c2tnb431r1         -         431 binary  X9.62 curve over a 431 bit binary field
+  55   735  wap-wsg-idm-ecid-wtls1 -         113 binary  WTLS curve over a 113 bit binary field
+  56   736  wap-wsg-idm-ecid-wtls3 -         163 binary  NIST/SECG/WTLS curve over a 163 bit binary field
+  57   737  wap-wsg-idm-ecid-wtls4 -         113 binary  SECG curve over a 113 bit binary field
+  58   738  wap-wsg-idm-ecid-wtls5 -         163 binary  X9.62 curve over a 163 bit binary field
+  59   739  wap-wsg-idm-ecid-wtls6 -         112 prime   SECG/WTLS curve over a 112 bit prime field
+  60   740  wap-wsg-idm-ecid-wtls7 -         160 prime   SECG/WTLS curve over a 160 bit prime field
+  61   741  wap-wsg-idm-ecid-wtls8 -         112 prime   WTLS curve over a 112 bit prime field
+  62   742  wap-wsg-idm-ecid-wtls9 -         160 prime   WTLS curve over a 160 bit prime field
+  63   743  wap-wsg-idm-ecid-wtls10 -         233 binary  NIST/SECG/WTLS curve over a 233 bit binary field
+  64   744  wap-wsg-idm-ecid-wtls11 -         233 binary  NIST/SECG/WTLS curve over a 233 bit binary field
+  65   745  wap-wsg-idm-ecid-wtls12 -         224 prime   WTLS curve over a 224 bit prime field
+  66   749  Oakley-EC2N-3      -         155 binary  
+	IPSec/IKE/Oakley curve #3 over a 155 bit binary field.
+	Not suitable for ECDSA.
+	Questionable extension field!
+  67   750  Oakley-EC2N-4      -         185 binary  
+	IPSec/IKE/Oakley curve #4 over a 185 bit binary field.
+	Not suitable for ECDSA.
+	Questionable extension field!
+  68   921  brainpoolP160r1    -         160 prime   RFC 5639 curve over a 160 bit prime field
+  69   922  brainpoolP160t1    -         160 prime   RFC 5639 curve over a 160 bit prime field
+  70   923  brainpoolP192r1    -         192 prime   RFC 5639 curve over a 192 bit prime field
+  71   924  brainpoolP192t1    -         192 prime   RFC 5639 curve over a 192 bit prime field
+  72   925  brainpoolP224r1    -         224 prime   RFC 5639 curve over a 224 bit prime field
+  73   926  brainpoolP224t1    -         224 prime   RFC 5639 curve over a 224 bit prime field
+  74   927  brainpoolP256r1    -         256 prime   RFC 5639 curve over a 256 bit prime field
+  75   928  brainpoolP256t1    -         256 prime   RFC 5639 curve over a 256 bit prime field
+  76   929  brainpoolP320r1    -         320 prime   RFC 5639 curve over a 320 bit prime field
+  77   930  brainpoolP320t1    -         320 prime   RFC 5639 curve over a 320 bit prime field
+  78   931  brainpoolP384r1    -         384 prime   RFC 5639 curve over a 384 bit prime field
+  79   932  brainpoolP384t1    -         384 prime   RFC 5639 curve over a 384 bit prime field
+  80   933  brainpoolP512r1    -         512 prime   RFC 5639 curve over a 512 bit prime field
+  81   934  brainpoolP512t1    -         512 prime   RFC 5639 curve over a 512 bit prime field
+  82  1172  SM2                -         256 prime   SM2 curve over a 256 bit prime field
+
+OpenSSL version: OpenSSL 3.0.13 30 Jan 2024
+
+Curve prime256v1 (NID 415, OID 1.2.840.10045.3.1.7, NIST P-256)
+ field         prime, 256 bits
+ equation      y^2 = x^3 + a x + b (mod p)
+ p             0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
+ a             0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC
+               (a = -3 mod p)
+ b             0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
+ G (04|x|y)    046B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C2964FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5
+ G compressed  036B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296
+ n (order)     0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+ h (cofactor)  0x01
+ order size    256 bits
+ security      ~128 bits (Pollard rho, about sqrt(n))
+ seed          C49D360886E704936A6678E1139D26B7819F7E90
+ check         G on curve: yes, n*G = O: yes
+
+OpenSSL version: OpenSSL 3.0.13 30 Jan 2024
+
+Curve secp256k1 (NID 714, OID 1.3.132.0.10)
+ field         prime, 256 bits
+ equation      y^2 = x^3 + a x + b (mod p)
+ p             0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+ a             0x0
+               (a = 0)
+ b             0x07
+ G (04|x|y)    0479BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
+ G compressed  0279BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798
+ n (order)     0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+ h (cofactor)  0x01
+ order size    256 bits
+ security      ~128 bits (Pollard rho, about sqrt(n))
+ check         G on curve: yes, n*G = O: yes
+
+OpenSSL version: OpenSSL 3.0.13 30 Jan 2024
+
+EC-based TLS key-exchange groups
+ TLS name         IANA ID alg     OpenSSL curve    sec bits TLS versions
+ [provider: default]
+ sect163k1        0x0001  EC      sect163k1          80     TLS1.0 .. TLS1.2
+ K-163            0x0001  EC      sect163k1          80     TLS1.0 .. TLS1.2
+ sect163r1        0x0002  EC      sect163r1          80     TLS1.0 .. TLS1.2
+ sect163r2        0x0003  EC      sect163r2          80     TLS1.0 .. TLS1.2
+ B-163            0x0003  EC      sect163r2          80     TLS1.0 .. TLS1.2
+ sect193r1        0x0004  EC      sect193r1          80     TLS1.0 .. TLS1.2
+ sect193r2        0x0005  EC      sect193r2          80     TLS1.0 .. TLS1.2
+ sect233k1        0x0006  EC      sect233k1         112     TLS1.0 .. TLS1.2
+ K-233            0x0006  EC      sect233k1         112     TLS1.0 .. TLS1.2
+ sect233r1        0x0007  EC      sect233r1         112     TLS1.0 .. TLS1.2
+ B-233            0x0007  EC      sect233r1         112     TLS1.0 .. TLS1.2
+ sect239k1        0x0008  EC      sect239k1         112     TLS1.0 .. TLS1.2
+ sect283k1        0x0009  EC      sect283k1         128     TLS1.0 .. TLS1.2
+ K-283            0x0009  EC      sect283k1         128     TLS1.0 .. TLS1.2
+ sect283r1        0x000A  EC      sect283r1         128     TLS1.0 .. TLS1.2
+ B-283            0x000A  EC      sect283r1         128     TLS1.0 .. TLS1.2
+ sect409k1        0x000B  EC      sect409k1         192     TLS1.0 .. TLS1.2
+ K-409            0x000B  EC      sect409k1         192     TLS1.0 .. TLS1.2
+ sect409r1        0x000C  EC      sect409r1         192     TLS1.0 .. TLS1.2
+ B-409            0x000C  EC      sect409r1         192     TLS1.0 .. TLS1.2
+ sect571k1        0x000D  EC      sect571k1         256     TLS1.0 .. TLS1.2
+ K-571            0x000D  EC      sect571k1         256     TLS1.0 .. TLS1.2
+ sect571r1        0x000E  EC      sect571r1         256     TLS1.0 .. TLS1.2
+ B-571            0x000E  EC      sect571r1         256     TLS1.0 .. TLS1.2
+ secp160k1        0x000F  EC      secp160k1          80     TLS1.0 .. TLS1.2
+ secp160r1        0x0010  EC      secp160r1          80     TLS1.0 .. TLS1.2
+ secp160r2        0x0011  EC      secp160r2          80     TLS1.0 .. TLS1.2
+ secp192k1        0x0012  EC      secp192k1          80     TLS1.0 .. TLS1.2
+ secp192r1        0x0013  EC      prime192v1         80     TLS1.0 .. TLS1.2
+ P-192            0x0013  EC      prime192v1         80     TLS1.0 .. TLS1.2
+ secp224k1        0x0014  EC      secp224k1         112     TLS1.0 .. TLS1.2
+ secp224r1        0x0015  EC      secp224r1         112     TLS1.0 .. TLS1.2
+ P-224            0x0015  EC      secp224r1         112     TLS1.0 .. TLS1.2
+ secp256k1        0x0016  EC      secp256k1         128     TLS1.0 .. TLS1.2
+ secp256r1        0x0017  EC      prime256v1        128     TLS1.0 .. any
+ P-256            0x0017  EC      prime256v1        128     TLS1.0 .. any
+ secp384r1        0x0018  EC      secp384r1         192     TLS1.0 .. any
+ P-384            0x0018  EC      secp384r1         192     TLS1.0 .. any
+ secp521r1        0x0019  EC      secp521r1         256     TLS1.0 .. any
+ P-521            0x0019  EC      secp521r1         256     TLS1.0 .. any
+ brainpoolP256r1  0x001A  EC      brainpoolP256r1   128     TLS1.0 .. TLS1.2
+ brainpoolP384r1  0x001B  EC      brainpoolP384r1   192     TLS1.0 .. TLS1.2
+ brainpoolP512r1  0x001C  EC      brainpoolP512r1   256     TLS1.0 .. TLS1.2
+ x25519           0x001D  X25519  X25519            128     TLS1.0 .. any
+ x448             0x001E  X448    X448              224     TLS1.0 .. any
+ 45 EC-based groups (5 finite-field DH groups not shown)
+
